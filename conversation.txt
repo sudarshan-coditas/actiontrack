@@ -1,0 +1,331 @@
+ ▐▛███▛█   Claude Code v2.1.302
+▝▜██████▀  Sonnet 5.5 · Claude Team
+ ▝▝   ▝▝   ~\Desktop\actiontrack
+
+
+❯ dont implement code based on below provide scenario just create folder        
+  structure with specified docs                                                 
+  Act as a Senior Software Architect and Claude Code expert. Prepare the        
+  complete GitHub repository for the ActionTrack project based on the           
+  requirements already provided.                                                
+                                                                                
+  Before implementation, inspect the repository, sample meeting notes, and      
+  existing files. Do not overwrite existing work.                               
+                                                                                
+  Repository preparation                                                        
+                                                                                
+  Create and maintain the following:                                            
+                                                                                
+  - SDD (Software Design Document): docs/SDD.md — project requirements,         
+  architecture, data model, CLI commands, parsing rules, edge cases,            
+  integrations, security, and testing strategy.                                 
+  - Claude instructions: CLAUDE.md — project context, architecture rules,       
+  coding standards, commands, constraints, and instructions Claude must follow  
+  in this repository.                                                           
+  - Implementation plan: PLAN.md — phased implementation plan with tasks,       
+  dependencies, checklists, and progress tracking.                              
+  - Claude Code skills: Create reusable project-specific skills under           
+  .claude/skills/ for:                                                          
+    - Markdown meeting notes parsing and action-item extraction                 
+    - Owner resolution and due-date handling                                    
+    - SQLite persistence and duplicate detection                                
+    - CLI command development                                                   
+    - Gmail draft-only integration and safety                                   
+    - Testing, validation, and repository review                                
+  - GitHub setup: README, .gitignore, GitHub Actions CI, issue templates,       
+  license, and appropriate project configuration.                               
+                                                                                
+  Implementation                                                                
+                                                                                
+  Build the complete ActionTrack CLI using TypeScript, Node.js, SQLite,         
+  Commander, and Vitest. Implement ingest, list, done, and followup commands,   
+  including duplicate detection, ambiguous owners, missing dates, malformed     
+  notes, persistence, and Gmail draft creation without ever sending emails.     
+                                                                                
+  Workflow                                                                      
+                                                                                
+  1. Inspect the repo and sample notes.                                         
+  2. Create SDD, CLAUDE.md, PLAN.md, and skills first.                          
+  3. Follow the SDD and PLAN to implement the application.                      
+  4. Test against the supplied 30+ notes and edge cases.                        
+  5. Run lint, typecheck, tests, build, and formatting checks.                  
+  6. Update PLAN.md checkboxes as tasks are completed.                          
+  7. Review the repo for security, maintainability, missing requirements, and   
+  GitHub readiness.                                                             
+  8. Provide a final summary of files created, implementation completed,        
+  validation results, and remaining work.                                       
+                                                                                
+  Work autonomously, make sensible engineering decisions, and implement the     
+  project end-to-end. Do not stop at generating documentation or a plan. Keep   
+  all documentation and skills consistent with the actual implementation.       
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Write(docs\SDD.md)
+  ⎿  Wrote 179 lines to docs\SDD.md
+      1 # ActionTrack — Software Design Document (SDD)
+      2 
+      4 
+      5 ## 1. Purpose and scope
+      6 
+         a persistent, queryable list of action items, and can draft (nev
+        er send) follow-up emails in Gmail.
+      8 
+        e detection; owner and due-date handling; malformed-note toleranc
+        e; SQLite persistence; Gmail draft creation.
+     … +263 lines (ctrl+o to expand)
+
+● Write(CLAUDE.md)
+  ⎿  Wrote 47 lines to CLAUDE.md
+       1 # CLAUDE.md — ActionTrack
+       3 ActionTrack is a TypeScript/Node.js CLI that extracts action ite
+         ms from Markdown meeting notes, stores them in SQLite, and creat
+         /SDD.md`; the work plan is `PLAN.md`.
+       4 
+       6 Docs and scaffolding only. Implementation proceeds phase by phas
+         e per `PLAN.md`. Do not implement beyond the current phase unles
+       7 
+       8 ## Commands (once implemented)
+      10 - `npm run lint` / `npm run format:check` / `npm run typecheck`
+     … +56 lines (ctrl+o to expand)
+
+● Write(PLAN.md)
+  ⎿  Wrote 59 lines to PLAN.md
+       1 # ActionTrack — Implementation Plan
+       2 
+       3 Legend: `[ ]` todo, `[x]` done. Update as work progresses. Desig
+         n reference: `docs/SDD.md`.
+       4 
+       6 - [x] `docs/SDD.md`
+       7 - [x] `CLAUDE.md`
+       8 - [x] `PLAN.md`
+       9 - [x] `.claude/skills/*` (6 skills)
+      10 - [x] README, LICENSE, `.gitignore`
+     … +52 lines (ctrl+o to expand)
+
+● Now the skills.
+
+● Write(.claude\skills\meeting-notes-parsing\SKILL.md)
+  ⎿  Wrote 22 lines to .claude\skills\meeting-notes-parsing\SKILL.md
+       1 ---
+       2 name: meeting-notes-parsing
+       3 description: Use when writing or changing the Markdown meeting-n
+          detection rules, metadata, and malformed input.
+       4 ---
+       5 
+       6 # Meeting notes parsing
+       8 Authoritative rules: `docs/SDD.md` §6 and §9. Read them first.
+       9 
+      10 ## Rules
+     … +20 lines (ctrl+o to expand)
+
+● Write(.claude\skills\owner-and-due-dates\SKILL.md)
+  ⎿  Wrote 24 lines to .claude\skills\owner-and-due-dates\SKILL.md
+       1 ---
+       2 name: owner-and-due-dates
+       3 description: Use when implementing or changing owner resolution 
+         ers and src/core/dates.
+       4 ---
+       5 
+       6 # Owner resolution and due dates
+       8 Authoritative rules: `docs/SDD.md` §7.
+       9 
+      10 ## Owners
+     … +26 lines (ctrl+o to expand)
+
+● Write(.claude\skills\sqlite-persistence\SKILL.md)
+  ⎿  Wrote 17 lines to .claude\skills\sqlite-persistence\SKILL.md
+       1 ---
+       2 name: sqlite-persistence
+         positories, or duplicate detection in src/db and src/core/dedupe
+         .
+       4 ---
+       6 # SQLite persistence and duplicate detection
+       7 
+       8 Authoritative rules: `docs/SDD.md` §4 and §8.
+      10 - Only `src/db/` imports `better-sqlite3`. Repositories take a `
+         Database` handle; services never build SQL.
+     … +15 lines (ctrl+o to expand)
+
+● Write(.claude\skills\cli-development\SKILL.md)
+  ⎿  Wrote 16 lines to .claude\skills\cli-development\SKILL.md
+       1 ---
+       2 name: cli-development
+       3 description: Use when adding or changing Commander commands (ing
+       4 ---
+       5 
+       6 # CLI command development
+       7 
+       9 
+      10 - One file per command in `src/cli/commands/`, exporting a funct
+         ion that registers it on the Commander program.
+     … +15 lines (ctrl+o to expand)
+
+● Write(.claude\skills\gmail-draft-safety\SKILL.md)
+  ⎿  Wrote 22 lines to .claude\skills\gmail-draft-safety\SKILL.md
+       1 ---
+       2 name: gmail-draft-safety
+       3 description: Use when working on the Gmail integration or the fo
+         r be sent.
+       4 ---
+       5 
+       6 # Gmail draft-only integration and safety
+       8 Authoritative rules: `docs/SDD.md` §10.
+       9 
+      10 ## Non-negotiables
+     … +22 lines (ctrl+o to expand)
+
+● Write(.claude\skills\testing-and-review\SKILL.md)
+  ⎿  Wrote 28 lines to .claude\skills\testing-and-review\SKILL.md
+       1 ---
+       3 description: Use when writing tests, running validation, or revi
+         ewing the repository before a commit or release.
+       4 ---
+       6 # Testing, validation, and repository review
+       7 
+       9 - Vitest; table-driven unit tests for parser/owners/dates/dedupe
+         ; integration tests drive the CLI against a temp SQLite DB and `
+         tests/fixtures/notes/` (30+ synthetic notes).
+         tic only.
+     … +26 lines (ctrl+o to expand)
+
+● Write(README.md)
+  ⎿  Wrote 31 lines to README.md
+       1 # ActionTrack
+       3 A CLI that turns Markdown meeting notes into a persistent list o
+         f action items and drafts (never sends) follow-up emails in Gmai
+         l.
+       5 > Status: design phase. Docs and project scaffolding exist; impl
+         ementation follows `PLAN.md`.
+       7 ## Planned usage
+       8 
+       9 ```bash
+          items
+     … +29 lines (ctrl+o to expand)
+
+● Write(LICENSE)
+  ⎿  Wrote 21 lines to LICENSE
+       1 MIT License
+       3 Copyright (c) 2026 ActionTrack contributors
+       4 
+         ining a copy
+       6 of this software and associated documentation files (the "Softwa
+       7 in the Software without restriction, including without limitatio
+         n the rights
+         d/or sell
+       9 copies of the Software, and to permit persons to whom the Softwa
+      10 furnished to do so, subject to the following conditions:
+     … +23 lines (ctrl+o to expand)
+
+● Write(.gitignore)
+  ⎿  Wrote 19 lines to .gitignore
+       1 node_modules/
+       2 dist/
+       3 coverage/
+       4 *.log
+       5 .env
+       6 .env.*
+       7 !.env.example
+       8 *.db
+       9 *.db-wal
+      10 *.db-shm
+     … +9 lines (ctrl+o to expand)
+
+● Write(.github\workflows\ci.yml)
+  ⎿  Wrote 26 lines to .github\workflows\ci.yml
+       1 name: CI
+       2 
+       3 on:
+       4   push:
+       5     branches: [main]
+       6   pull_request:
+       7 
+       8 jobs:
+       9   check:
+      10     runs-on: ubuntu-latest
+     … +16 lines (ctrl+o to expand)
+
+● Write(.github\ISSUE_TEMPLATE\bug_report.md)
+  ⎿  Wrote 16 lines to .github\ISSUE_TEMPLATE\bug_report.md
+      1 ---
+      2 name: Bug report
+      3 about: Something is not working as designed
+      4 labels: bug
+      5 ---
+      6 
+      7 **What happened**
+      8 
+      9 **Expected behaviour** (reference SDD section if relevant)
+     … +7 lines (ctrl+o to expand)
+
+● Write(.github\ISSUE_TEMPLATE\feature_request.md)
+  ⎿  Wrote 11 lines to .github\ISSUE_TEMPLATE\feature_request.md
+      1 ---
+      2 name: Feature request
+      3 about: Propose an improvement
+      4 labels: enhancement
+      5 ---
+      6 
+      7 **Problem / use case**
+      8 
+      9 **Proposed behaviour**
+     … +1 line (ctrl+o to expand)
+
+● Write(.github\pull_request_template.md)
+  ⎿  Wrote 8 lines to .github\pull_request_template.md
+      1 ## Summary
+      2 
+      3 ## Checklist
+      4 - [ ] lint, typecheck, format:check, test, build pass
+      5 - [ ] Tests added or updated (synthetic fixtures only)
+      6 - [ ] `docs/SDD.md`, `CLAUDE.md`, skills and `PLAN.md` updated if
+         behaviour changed
+      7 - [ ] No secrets, tokens, or real meeting notes
+      8 - [ ] No email-sending code paths added
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I created the folder structure and the docs and skills you listed, with no
+  implementation code. The repo was empty, and no sample meeting notes were
+  supplied.
+
+  Nothing has been run. I didn't run git init or any other command beyond
+  creating the files and folders.
+
+  Docs and instructions
+  - docs/SDD.md covers requirements, architecture, the SQLite schema, CLI
+    commands, parsing rules, owner and date handling, duplicate detection, edge
+    cases, Gmail safety, security and the testing strategy.
+  - CLAUDE.md has the architecture rules, hard constraints (never send email),
+    coding standards and the validation commands.
+  - PLAN.md has six phases with checkboxes. Phase 0 (this scaffolding) is ticked
+    except git init, the first commit and the push.
+
+  Skills (in .claude/skills/, one SKILL.md each)
+  - meeting-notes-parsing
+  - owner-and-due-dates
+  - sqlite-persistence
+  - cli-development
+  - gmail-draft-safety
+  - testing-and-review
+
+  GitHub setup
+  - README.md, LICENSE (MIT), .gitignore
+  - .github/workflows/ci.yml, which runs lint, typecheck, format check, test,
+    build and npm audit on Node 20 and 22
+  - Bug and feature issue templates and a PR template
+
+  Empty folders (each holds a .gitkeep)
+  - src/ has cli/commands, core/{parser,owners,dates,dedupe,service},
+    db/migrations, integrations/gmail and util.
+  - tests/ has unit, integration and fixtures/{notes,expected}.
+  - No package.json: I skipped it, along with the tsconfig, lint and Vitest
+    configs, because that is Phase 1 and counts as implementation setup. Until
+    it exists, the CI workflow will fail on npm ci.
+  - Gmail scope: Google has no draft-only scope. The SDD uses gmail.compose and
+    relies on code and tests to guarantee nothing is ever sent.
+
+  Tell me if you want Phase 1 next.
+
+✻ Cogitated for 1m 45s · done 4:48 PM
+※ recap: We're setting up the ActionTrack repo as docs and folder structure only, with no implementation code, and that scaffolding is now done. Next action is your call: tell me whether to start Phase 1, the package.json, tsconfig and tooling setup. (disable recaps in /config)
